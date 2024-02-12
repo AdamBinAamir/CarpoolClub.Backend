@@ -17,6 +17,7 @@ public static class DependencyInjection
         services.AddQuartz(q =>
         {
             q.UseInMemoryStore();
+
         });
         services.AddQuartzHostedService(q => q.WaitForJobsToComplete = true);
 

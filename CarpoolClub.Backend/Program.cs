@@ -1,4 +1,3 @@
-
 var builder = WebApplication.CreateBuilder(args);
 const string DefaultCorsPolicyName = "Default";
 
@@ -13,6 +12,7 @@ builder.Services.AddAuthorization();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Services.AddApplicationInsightsTelemetry();
 
 builder.Services.Configure<ApiBehaviorOptions>(options =>
 {

@@ -10,7 +10,7 @@ public static class DependencyInjection
             options.AddInterceptors(builder.GetServices<ISaveChangesInterceptor>());
 
         });
-        services.AddScoped<IUnitOfWork, UnitOfWork>();  
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped(typeof(IRepository<>), typeof(EfCoreRepository<>));
 
         services.AddScoped<ISaveChangesInterceptor, DispatchDomainEventsInterceptor>();

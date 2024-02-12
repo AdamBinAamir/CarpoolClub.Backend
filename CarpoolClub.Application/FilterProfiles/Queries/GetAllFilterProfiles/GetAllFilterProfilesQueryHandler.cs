@@ -32,13 +32,7 @@ public class GetAllFilterProfilesQueryHandler : IRequestHandler<GetAllFilterProf
             Id = Guid.NewGuid(),
             IsDefault = isDefault,
             Name = "Company profile",
-            UserId = _currentUserService.Id,
-            Filters = new UserFilter
-            {
-                Expertise = _currentUserService.CompanyExpertise,
-                SubExpertise = _currentUserService.CompanySubExpertise,
-                CustomerSegments = _currentUserService.CompanyCustomerSegments
-            }
+            UserId = _currentUserService.Id
         };
     }
 }
