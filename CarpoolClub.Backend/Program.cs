@@ -21,12 +21,9 @@ builder.Services.Configure<ApiBehaviorOptions>(options =>
 
 var app = builder.Build();
 await app.InitializeDatabaseAsync();
-if (IsSwaggerEnabled(app))
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
 
+app.UseSwagger();
+app.UseSwaggerUI();
 
 app.UseRequestLocalization();
 app.UseCookiePolicy();
@@ -48,7 +45,7 @@ void ConfigureAuthentication(WebApplicationBuilder builder)
     })
         .AddCookie(cookieOptions =>
         {
-            cookieOptions.Cookie.Name = "X-Access-Token";
+            cookieOptions.Cookie.Name = "Access-Token";
             cookieOptions.Events.OnRedirectToLogin = context =>
             {
                 context.Response.StatusCode = 401;
@@ -73,9 +70,9 @@ void ConfigureAuthentication(WebApplicationBuilder builder)
             {
                 OnMessageReceived = context =>
                 {
-                    if (context.Request.Cookies.ContainsKey("X-Access-Token"))
+                    if (context.Request.Cookies.ContainsKey("Access-Token"))
                     {
-                        context.Token = context.Request.Cookies["X-Access-Token"];
+                        context.Token = context.Request.Cookies["Access-Token"];
                     }
                     return Task.CompletedTask;
                 }
@@ -101,9 +98,4 @@ void ConfigureCors(WebApplicationBuilder builder)
                 .AllowCredentials();
         });
     });
-}
-
-bool IsSwaggerEnabled(WebApplication app)
-{
-    return app.Environment.IsDevelopment();
 }

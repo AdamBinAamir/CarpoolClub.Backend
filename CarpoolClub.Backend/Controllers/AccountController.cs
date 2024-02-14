@@ -20,7 +20,7 @@ public class AccountController : ControllerBase
         var user = await _mediator.Send(query);
 
         var token = GenerateToken(user);
-        Response.Cookies.Append("X-Access-Token", token, new CookieOptions
+        Response.Cookies.Append("Access-Token", token, new CookieOptions
         {
             HttpOnly = true,
             SameSite = SameSiteMode.None,
@@ -36,7 +36,7 @@ public class AccountController : ControllerBase
     [Authorize]
     public ActionResult Logout()
     {
-        Response.Cookies.Delete("X-Access-Token", new CookieOptions
+        Response.Cookies.Delete("Access-Token", new CookieOptions
         {
             HttpOnly = true,
             SameSite = SameSiteMode.None,

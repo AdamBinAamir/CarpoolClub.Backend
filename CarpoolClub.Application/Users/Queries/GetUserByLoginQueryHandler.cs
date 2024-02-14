@@ -14,15 +14,11 @@ public class GetUserByLoginQueryHandler : IRequestHandler<GetUserByLoginQuery, U
             .Where(x => x.EmailAddress == request.EmailAddress && x.Password == request.Password)
             .SingleOrDefaultAsync();
 
-        //if (user is not null)
-        //{
-        //    var loggedInUser = _mapper.Map<UserDto>(user);
-        //    loggedInUser.CompanySubExpertise = loggedInUser.CompanySubExpertise
-        //        .Where(subExperty => subExperty != Guid.Empty)
-        //        .ToList();
-
-        //    return loggedInUser;
-        //}
+        if (user is not null)
+        {
+            var loggedInUser = _mapper.Map<UserDto>(user);
+            return loggedInUser;
+        }
 
         throw new UnAuthorizedException("Ongeldige gebruikersnaam of wachtwoord.");
     }
