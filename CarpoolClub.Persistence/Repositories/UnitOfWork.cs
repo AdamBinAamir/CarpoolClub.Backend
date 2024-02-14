@@ -4,7 +4,7 @@ public class UnitOfWork : IUnitOfWork
     private readonly ApplicationDbContext _context;
     private IDbContextTransaction? _transaction;
     private IRepository<User>? usersRepository { get; set; }
-    private IRepository<FilterProfile>? filterProfilesRepository { get; set; }
+    private IRepository<Ride>? ridesRepository { get; set; }
 
     public UnitOfWork(ApplicationDbContext context)
     {
@@ -22,14 +22,14 @@ public class UnitOfWork : IUnitOfWork
         }
     }
     
-    public IRepository<FilterProfile> FilterProfiles
+    public IRepository<Ride> Rides
     {
         get
         {
-            if (filterProfilesRepository is null)
-                filterProfilesRepository = new EfCoreRepository<FilterProfile>(_context);
+            if (ridesRepository is null)
+                ridesRepository = new EfCoreRepository<Ride>(_context);
 
-            return filterProfilesRepository;
+            return ridesRepository;
         }
     }
     public async Task BeginTransactionAsync(CancellationToken cancellationToken = default)

@@ -1,3 +1,5 @@
+using CarpoolClub.Application.Users.Commands.CreateUser;
+
 namespace CarpoolClub.API.Controllers;
 
 [ApiController]
@@ -12,6 +14,13 @@ public class AccountController : ControllerBase
         _mediator = mediator;
         _configuration = configuration;
         _contextAccessor = contextAccessor;
+    }
+
+    [HttpPost("signup")]
+    public async Task<ActionResult<UserDto>> SignUp(CreateUserCommand command)
+    {
+        var user = await _mediator.Send(command);
+        return Ok(user);
     }
 
     [HttpPost("login")]

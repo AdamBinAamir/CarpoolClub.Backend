@@ -53,7 +53,7 @@ public class JsonStringLocalizer : IStringLocalizer
 
     public IEnumerable<LocalizedString> GetAllStrings(bool includeParentCultures)
     {
-        var filePath = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) + @"\", $"Localizations/nl.json");
+        var filePath = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) + @"\", $"Localizations/en.json");
 
         using var str = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read);
         using var sReader = new StreamReader(str);
@@ -69,7 +69,7 @@ public class JsonStringLocalizer : IStringLocalizer
     }
     private string GetString(string key)
     {
-        var filePath = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) + @"\", $"Localizations/nl.json");
+        var filePath = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) + @"\", $"Localizations/en.json");
         if (File.Exists(filePath))
         {
             var cacheKey = $"locale_{Thread.CurrentThread.CurrentCulture.Name}_{key}";

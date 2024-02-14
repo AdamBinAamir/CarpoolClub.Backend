@@ -4,7 +4,7 @@ public class ApplicationDbContext : DbContext
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
 
     public DbSet<User> Users { get; set; }
-    public DbSet<FilterProfile> FilterProfiles { get; set; }
+    public DbSet<Ride> Rides { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

@@ -2,7 +2,7 @@
 public interface IUnitOfWork : IDisposable
 {
     public IRepository<User> Users { get; }
-    public IRepository<FilterProfile> FilterProfiles { get; }
+    public IRepository<Ride> Rides { get; }
     Task BeginTransactionAsync(CancellationToken cancellationToken = default);
     Task CommitTransactionAsync(CancellationToken cancellationToken = default);
     Task<int> CompleteAsync(CancellationToken cancellationToken = default);

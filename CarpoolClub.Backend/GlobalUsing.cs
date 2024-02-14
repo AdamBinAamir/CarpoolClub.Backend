@@ -17,9 +17,7 @@ global using CarpoolClub.Persistence.Data;
 global using CarpoolClub.Application.Users;
 global using System.Text.Json;
 global using Microsoft.AspNetCore.Authorization;
-global using CarpoolClub.Application.FilterProfiles;
-global using CarpoolClub.Application.FilterProfiles.Commands.CreateFilterProfile;
-global using CarpoolClub.Application.FilterProfiles.Queries;
-global using CarpoolClub.Application.FilterProfiles.Commands.UpdateFilterProfile;
-global using CarpoolClub.Application.FilterProfiles.Queries.GetAllFilterProfiles;
-global using CarpoolClub.Application.FilterProfiles.Queries.GetFilterProfileById;
+global using CarpoolClub.Application.Roles;
+global using CarpoolClub.Application.Roles.Commands.CreateRole;
+global using CarpoolClub.Application.Roles.Queries;
+

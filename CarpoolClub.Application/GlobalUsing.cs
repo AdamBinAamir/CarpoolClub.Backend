@@ -25,6 +25,6 @@ global using Quartz;
 global using CarpoolClub.Application.Common.Behaviours;
 global using Microsoft.Extensions.Localization;
 global using CarpoolClub.Application.Localizations;
-global using CarpoolClub.Application.FilterProfiles.Commands.CreateFilterProfile;
 global using Microsoft.Extensions.Caching.Distributed;
 global using AutoMapper.QueryableExtensions;
+global using CarpoolClub.Application.Users.Queries;
