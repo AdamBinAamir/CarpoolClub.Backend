@@ -1,4 +1,4 @@
-﻿namespace CarpoolClub.Application.Roles.Commands.CreateRole;
+﻿namespace CarpoolClub.Application.Rides.Commands.CreateRide;
 public class CreateRideCommandValidator : AbstractValidator<CreateRideCommand>
 {
     IUnitOfWork _unitOfWork;
@@ -12,8 +12,8 @@ public class CreateRideCommandValidator : AbstractValidator<CreateRideCommand>
         RuleFor(x => x.PersonCapacity).NotEmpty().WithMessage(localizer["fieldIsRequired", "PersonCapacity"]);
         RuleFor(x => x.Price).NotEmpty().WithMessage(localizer["fieldIsRequired", "Price"]);
 
-        //.MustAsync(BeUniqueName).WithMessage(localizer["alreadyExists", "RoleName"])
-        //.Must(ValidationHelper.BeLettersAndDigitsOnly).WithMessage(localizer["isNotValid", "RoleName"]);
+        //.MustAsync(BeUniqueName).WithMessage(localizer["alreadyExists", "RideName"])
+        //.Must(ValidationHelper.BeLettersAndDigitsOnly).WithMessage(localizer["isNotValid", "RideName"]);
     }
 
     //private async Task<bool> BeUniqueName(string name, CancellationToken cancellationToken)

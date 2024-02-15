@@ -1,4 +1,4 @@
-﻿namespace CarpoolClub.Application.Roles.Queries;
+﻿namespace CarpoolClub.Application.Rides.Queries.GetAllRides;
 public class GetAllRidesQueryHandler : IRequestHandler<GetAllRidesQuery, List<RideDto>>
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -11,7 +11,7 @@ public class GetAllRidesQueryHandler : IRequestHandler<GetAllRidesQuery, List<Ri
 
     public async Task<List<RideDto>> Handle(GetAllRidesQuery request, CancellationToken cancellationToken)
     {
-        return await _unitOfWork.Rides.GetAll()
+        return await _unitOfWork.Rides.GetAll().Where(x => x.DepartureTime > DateTime.UtcNow)
             .ProjectToListAsync<RideDto>(_mapper.ConfigurationProvider);
     }
 }

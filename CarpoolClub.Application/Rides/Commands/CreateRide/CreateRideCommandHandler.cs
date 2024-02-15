@@ -1,4 +1,4 @@
-﻿namespace CarpoolClub.Application.Roles.Commands.CreateRole;
+﻿namespace CarpoolClub.Application.Rides.Commands.CreateRide;
 public class CreateRideCommandHandler : IRequestHandler<CreateRideCommand, RideDto>
 {
     private readonly IUnitOfWork _unitOfWork;

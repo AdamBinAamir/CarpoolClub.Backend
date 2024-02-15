@@ -17,7 +17,4 @@ global using CarpoolClub.Persistence.Data;
 global using CarpoolClub.Application.Users;
 global using System.Text.Json;
 global using Microsoft.AspNetCore.Authorization;
-global using CarpoolClub.Application.Roles;
-global using CarpoolClub.Application.Roles.Commands.CreateRole;
-global using CarpoolClub.Application.Roles.Queries;
 

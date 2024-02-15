@@ -1,4 +1,10 @@
-﻿namespace CarpoolClub.API.Controllers;
+﻿using CarpoolClub.Application.Locations;
+using CarpoolClub.Application.Rides;
+using CarpoolClub.Application.Rides.Commands.CreateRide;
+using CarpoolClub.Application.Rides.Queries.GetAllRides;
+using CarpoolClub.Application.Rides.Queries.GetFilteredRides;
+
+namespace CarpoolClub.API.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
@@ -22,6 +28,13 @@ public class RideController : ControllerBase
     public async Task<ActionResult<List<RideDto>>> GetAll()
     {
         var rides = await _mediator.Send(new GetAllRidesQuery());
+        return Ok(rides);
+    }
+
+    [HttpPost("get-filtered")]
+    public async Task<ActionResult<List<RideDto>>> GetFiltered(GetFilteredRidesQuery query)
+    {
+        var rides = await _mediator.Send(query);
         return Ok(rides);
     }
 }

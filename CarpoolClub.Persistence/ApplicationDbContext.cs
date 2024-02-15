@@ -5,6 +5,8 @@ public class ApplicationDbContext : DbContext
 
     public DbSet<User> Users { get; set; }
     public DbSet<Ride> Rides { get; set; }
+    public DbSet<Location> Locations { get; set; }
+
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

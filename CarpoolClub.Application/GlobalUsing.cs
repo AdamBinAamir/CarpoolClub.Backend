@@ -28,3 +28,4 @@ global using CarpoolClub.Application.Localizations;
 global using Microsoft.Extensions.Caching.Distributed;
 global using AutoMapper.QueryableExtensions;
 global using CarpoolClub.Application.Users.Queries;
+global using CarpoolClub.Application.Common;

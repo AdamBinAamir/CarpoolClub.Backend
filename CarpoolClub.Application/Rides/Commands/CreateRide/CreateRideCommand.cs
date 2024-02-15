@@ -1,4 +1,4 @@
-﻿namespace CarpoolClub.Application.Roles.Commands.CreateRole;
+﻿namespace CarpoolClub.Application.Rides.Commands.CreateRide;
 public class CreateRideCommand : IRequest<RideDto>
 {
     public string Departure { get; set; }

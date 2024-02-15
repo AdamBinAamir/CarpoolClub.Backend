@@ -1,4 +1,4 @@
-﻿namespace CarpoolClub.Application.Roles;
+﻿namespace CarpoolClub.Application.Rides;
 public class RideDto
 {
     public Guid Id { get; set; }

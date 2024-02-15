@@ -37,167 +37,64 @@ public class ApplicationDbContextInitializer
 
     public async Task SeedAsync()
     {
-        //var seededExpertise = new List<Experty>();
-        //var seededCustomerSegments = new List<CustomerSegment>();
+        var seededLocations = new List<Location>();
 
-        //try
-        //{
-        //    if (!await _context.Experties.AnyAsync())
-        //    {
-        //        var expertiseJson = await File.ReadAllTextAsync(Path.Combine(_environment.ContentRootPath, "StaticFiles/Expertise.json"));
-        //        var expertiseData = System.Text.Json.JsonSerializer.Deserialize<ExpertiseData>(expertiseJson);
-        //        if (expertiseData != null)
-        //        {
-        //            var expertise = expertiseData.ExpertiseSubexpertise
-        //                .Select(experty => new Experty
-        //                {
-        //                    Name = experty.Expertise,
-        //                    SubExperties = experty.SubExpertise
-        //                    .Select(subExperty => new SubExperty
-        //                    {
-        //                        Name = subExperty
-        //                    }).ToList()
-        //                }).ToList();
-        //            await _context.Experties.AddRangeAsync(expertise);
-        //            seededExpertise.AddRange(expertise);
-        //        }
-        //    }
+        try
+        {
 
-        //    if (!await _context.CustomerSegments.AnyAsync())
-        //    {
-        //        var customerSegmentsJson = await File.ReadAllTextAsync(Path.Combine(_environment.ContentRootPath, "StaticFiles/CustomerSegments.json"));
-        //        var customerSegmentsData = System.Text.Json.JsonSerializer.Deserialize<List<string>>(customerSegmentsJson);
-        //        if (customerSegmentsData != null)
-        //        {
-        //            var customerSegments = customerSegmentsData.Select(segment => new CustomerSegment
-        //            {
-        //                Name = segment
-        //            }).ToList();
-        //            await _context.CustomerSegments.AddRangeAsync(customerSegments);
-        //            seededCustomerSegments.AddRange(customerSegments);
-        //        }
-        //    }
+            if (!await _context.Locations.AnyAsync())
+            {
+                var locationsJson = await File.ReadAllTextAsync(Path.Combine(_environment.ContentRootPath, "StaticFiles/Locations.json"));
+                var locationsData = System.Text.Json.JsonSerializer.Deserialize<List<string>>(locationsJson);
+                if (locationsData != null)
+                {
+                    var locations = locationsData.Select(segment => new Location
+                    {
+                        Name = segment
+                    }).ToList();
+                    await _context.Locations.AddRangeAsync(locations);
+                    seededLocations.AddRange(locations);
+                }
+            }
 
-        //    if (!await _context.Companies.AnyAsync())
-        //    {
-        //        if (!seededExpertise.Any())
-        //            seededExpertise = await _context.Experties
-        //                .Include(x => x.SubExperties)
-        //                .ToListAsync();
+            if (!await _context.Users.AnyAsync())
+            {
+                var user1 = new User
+                {
+                    Name = "Alice Johnson",
+                    EmailAddress = "alice@example.com",
+                    PhoneNumber = "031243611111",
+                    UserName = "alice@example.com",
+                    Password = "***REMOVED***"
+                };
 
-        //        if (!seededCustomerSegments.Any())
-        //            seededCustomerSegments = await _context.CustomerSegments.ToListAsync();
+                var user2 = new User
+                {
+                    Name = "Bob Smith",
+                    EmailAddress = "bob@example.com",
+                    PhoneNumber = "031612345678",
+                    UserName = "bob@example.com",
+                    Password = "***REMOVED***"
+                };
 
-        //        var company1 = new Company
-        //        {
-        //            Name = "Smit Elektrotechniek",
-        //            LocationCode = "1131JV",
-        //            LocationName = "Volendam",
-        //            Latitude = 52.50251384M,
-        //            Longitude = 5.07937321M,
-        //            DistanceRange = 75,
-        //            CompanyExpertise = seededExpertise.First().SubExperties
-        //           .Select(x => new CompanyExperty
-        //           {
-        //               ExpertyId = x.ExpertyId,
-        //               SubExpertyId = x.Id
-        //           }).ToList(),
-        //            CompanyCustomerSegments = new List<CompanyCustomerSegment>
-        //            {
-        //                new CompanyCustomerSegment
-        //                {
-        //                    CustomerSegmentId = seededCustomerSegments.First().Id
-        //                }
-        //            }
-        //        };
-        //        var company2 = new Company
-        //        {
-        //            Name = "Kemtec",
-        //            LocationCode = "6021PW",
-        //            LocationName = "Budel",
-        //            Latitude = 51.26183977M,
-        //            Longitude = 5.59786545M,
-        //            DistanceRange = 75,
-        //            CompanyExpertise = seededExpertise.Skip(1).First().SubExperties
-        //            .Select(x => new CompanyExperty
-        //            {
-        //                ExpertyId = x.ExpertyId,
-        //                SubExpertyId = x.Id
-        //            }).ToList(),
-        //            CompanyCustomerSegments = new List<CompanyCustomerSegment>
-        //            {
-        //                new CompanyCustomerSegment
-        //                {
-        //                    CustomerSegmentId = seededCustomerSegments.Skip(1).First().Id
-        //                },
-        //                new CompanyCustomerSegment
-        //                {
-        //                    CustomerSegmentId = seededCustomerSegments.Skip(2).First().Id
-        //                }
-        //            }
-        //        };
-        //        var company3 = new Company
-        //        {
-        //            Name = "Schuurman Elektrotechniek",
-        //            LocationCode = "8271RD",
-        //            LocationName = "IJsselmuiden",
-        //            Latitude = 52.55536017M,
-        //            Longitude = 5.9311433M,
-        //            DistanceRange = 75,
-        //            CompanyExpertise = seededExpertise.Skip(2).First().SubExperties
-        //          .Select(x => new CompanyExperty
-        //          {
-        //              ExpertyId = x.ExpertyId,
-        //              SubExpertyId = x.Id
-        //          }).ToList(),
-        //            CompanyCustomerSegments = new List<CompanyCustomerSegment>
-        //            {
-        //                new CompanyCustomerSegment
-        //                {
-        //                    CustomerSegmentId = seededCustomerSegments.Skip(3).First().Id
-        //                }
-        //            }
-        //        };
-        //        await _context.Companies.AddRangeAsync(company1, company2, company3);
+                var user3 = new User
+                {
+                    Name = "Charlie Brown",
+                    EmailAddress = "charlie@example.com",
+                    PhoneNumber = "031612345679",
+                    UserName = "charlie@example.com",
+                    Password = "***REMOVED***"
+                };
 
-        //        var user1 = new User
-        //        {
-        //            Name = "John Doe",
-        //            EmailAddress = "user@hig.nl",
-        //            PhoneNumber = "+31-24-3611111",
-        //            UserName = "user@hig.nl",
-        //            CompanyId = company1.Id,
-        //            Password = "***REMOVED***"
-        //        };
+                await _context.Users.AddRangeAsync(user1, user2, user3);
+            }
 
-        //        var user2 = new User
-        //        {
-        //            Name = "John Doe",
-        //            EmailAddress = "user@giant.nl",
-        //            PhoneNumber = "+31-6-12345678",
-        //            UserName = "user@giant.nl",
-        //            CompanyId = company2.Id,
-        //            Password = "***REMOVED***"
-        //        };
-
-        //        var user3 = new User
-        //        {
-        //            Name = "John Doe",
-        //            EmailAddress = "user@velgsib.nl",
-        //            PhoneNumber = "+31-6-12345679",
-        //            UserName = "user@velgsib.nl",
-        //            CompanyId = company3.Id,
-        //            Password = "***REMOVED***"
-        //        };
-        //        await _context.Users.AddRangeAsync(user1, user2, user3);
-        //    }
-
-        //    await _context.SaveChangesAsync();
-        //}
-        //catch (Exception e)
-        //{
-        //    throw;
-        //}
+            await _context.SaveChangesAsync();
+        }
+        catch (Exception e)
+        {
+            throw;
+        }
     }
 }
 
