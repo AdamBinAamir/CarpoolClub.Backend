@@ -6,4 +6,5 @@ public class User : AuditableEntity
     public string PhoneNumber { get; set; }
     public string Password { get; set; }
     public string Name { get; set; }
+    public Setting Setting { get; set; }
 }

@@ -6,6 +6,8 @@ public class UnitOfWork : IUnitOfWork
     private IRepository<User>? usersRepository { get; set; }
     private IRepository<Ride>? ridesRepository { get; set; }
     private IRepository<Location>? locationsRepository { get; set; }
+    private IRepository<BookedRide>? bookedRidesRepository { get; set; }
+    private IRepository<Setting>? settingsRepository { get; set; }
 
     public UnitOfWork(ApplicationDbContext context)
     {
@@ -22,7 +24,7 @@ public class UnitOfWork : IUnitOfWork
             return usersRepository;
         }
     }
-    
+
     public IRepository<Ride> Rides
     {
         get
@@ -43,6 +45,29 @@ public class UnitOfWork : IUnitOfWork
             return locationsRepository;
         }
     }
+
+    public IRepository<BookedRide> BookedRides
+    {
+        get
+        {
+            if (bookedRidesRepository is null)
+                bookedRidesRepository = new EfCoreRepository<BookedRide>(_context);
+
+            return bookedRidesRepository;
+        }
+    }
+
+    public IRepository<Setting> Settings
+    {
+        get
+        {
+            if (settingsRepository is null)
+                settingsRepository = new EfCoreRepository<Setting>(_context);
+
+            return settingsRepository;
+        }
+    }
+
     public async Task BeginTransactionAsync(CancellationToken cancellationToken = default)
     {
         _transaction = await _context.Database.BeginTransactionAsync(cancellationToken);

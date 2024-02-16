@@ -1,5 +1,6 @@
 ﻿using CarpoolClub.Application.Locations;
 using CarpoolClub.Application.Rides;
+using CarpoolClub.Application.Rides.Commands.BookRide;
 using CarpoolClub.Application.Rides.Commands.CreateRide;
 using CarpoolClub.Application.Rides.Queries.GetAllRides;
 using CarpoolClub.Application.Rides.Queries.GetFilteredRides;
@@ -19,6 +20,13 @@ public class RideController : ControllerBase
 
     [HttpPost("create")]
     public async Task<ActionResult<RideDto>> Create(CreateRideCommand command)
+    {
+        var ride = await _mediator.Send(command);
+        return Ok(ride);
+    }
+
+    [HttpPost("book")]
+    public async Task<ActionResult<RideDto>> Book(BookRideCommand command)
     {
         var ride = await _mediator.Send(command);
         return Ok(ride);

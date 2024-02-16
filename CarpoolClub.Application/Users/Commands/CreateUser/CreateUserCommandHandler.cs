@@ -16,7 +16,19 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, UserD
     public async Task<UserDto> Handle(CreateUserCommand request, CancellationToken cancellationToken)
     {
         var user = _mapper.Map<User>(request);
+
         await _unitOfWork.Users.CreateAsync(user);
+
+        var setting = new Setting
+        {
+            UserId = user.Id,
+            PrimaryColor = "#1976d2",
+            SecondaryColor = "#9c27b0",
+            TextColor = "#000000DE",
+            TextSize = 16
+        };
+
+        await _unitOfWork.Settings.CreateAsync(setting);
         await _unitOfWork.CompleteAsync();
 
         var userData = await _unitOfWork.Users.GetAll()

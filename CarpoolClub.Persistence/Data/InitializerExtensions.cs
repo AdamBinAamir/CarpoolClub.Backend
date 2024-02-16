@@ -57,38 +57,6 @@ public class ApplicationDbContextInitializer
                 }
             }
 
-            if (!await _context.Users.AnyAsync())
-            {
-                var user1 = new User
-                {
-                    Name = "Alice Johnson",
-                    EmailAddress = "alice@example.com",
-                    PhoneNumber = "031243611111",
-                    UserName = "alice@example.com",
-                    Password = "***REMOVED***"
-                };
-
-                var user2 = new User
-                {
-                    Name = "Bob Smith",
-                    EmailAddress = "bob@example.com",
-                    PhoneNumber = "031612345678",
-                    UserName = "bob@example.com",
-                    Password = "***REMOVED***"
-                };
-
-                var user3 = new User
-                {
-                    Name = "Charlie Brown",
-                    EmailAddress = "charlie@example.com",
-                    PhoneNumber = "031612345679",
-                    UserName = "charlie@example.com",
-                    Password = "***REMOVED***"
-                };
-
-                await _context.Users.AddRangeAsync(user1, user2, user3);
-            }
-
             await _context.SaveChangesAsync();
         }
         catch (Exception e)

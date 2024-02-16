@@ -149,6 +149,59 @@ namespace CarpoolClub.Persistence.Migrations
                     b.ToTable("Rides", (string)null);
                 });
 
+            modelBuilder.Entity("CarpoolClub.Domain.Entities.Setting", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("DeletedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("DeletedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid?>("LastModifiedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("LastModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("PrimaryColor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("SecondaryColor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("TextColor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TextSize")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("Settings", (string)null);
+                });
+
             modelBuilder.Entity("CarpoolClub.Domain.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
@@ -222,6 +275,23 @@ namespace CarpoolClub.Persistence.Migrations
                     b.Navigation("Ride");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("CarpoolClub.Domain.Entities.Setting", b =>
+                {
+                    b.HasOne("CarpoolClub.Domain.Entities.User", "User")
+                        .WithOne("Setting")
+                        .HasForeignKey("CarpoolClub.Domain.Entities.Setting", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("CarpoolClub.Domain.Entities.User", b =>
+                {
+                    b.Navigation("Setting")
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

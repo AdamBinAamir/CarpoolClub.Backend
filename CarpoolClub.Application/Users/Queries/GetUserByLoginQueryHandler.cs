@@ -10,7 +10,7 @@ public class GetUserByLoginQueryHandler : IRequestHandler<GetUserByLoginQuery, U
     }
     public async Task<UserDto> Handle(GetUserByLoginQuery request, CancellationToken cancellationToken)
     {
-        var user = await _unitOfWork.Users.GetAll().AsNoTracking()
+        var user = await _unitOfWork.Users.GetAll().AsNoTracking().Include(x => x.Setting)
             .Where(x => x.EmailAddress == request.EmailAddress && x.Password == request.Password)
             .SingleOrDefaultAsync();
 
@@ -19,7 +19,7 @@ public class GetUserByLoginQueryHandler : IRequestHandler<GetUserByLoginQuery, U
             var loggedInUser = _mapper.Map<UserDto>(user);
             return loggedInUser;
         }
-
-        throw new UnAuthorizedException("Ongeldige gebruikersnaam of wachtwoord.");
+        return null;
+        //throw new UnAuthorizedException("Invalid Email or Password.");
     }
 }
