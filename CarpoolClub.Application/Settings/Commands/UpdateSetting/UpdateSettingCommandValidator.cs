@@ -2,20 +2,15 @@
 public class UpdateSettingCommandValidator : AbstractValidator<UpdateSettingCommand>
 {
     IUnitOfWork _unitOfWork;
-    public UpdateSettingCommandValidator(IUnitOfWork unitOfWork, IStringLocalizer<UpdateSettingCommand> localizer)
+    public UpdateSettingCommandValidator(IUnitOfWork unitOfWork)
     {
         _unitOfWork = unitOfWork;
 
-        RuleFor(x => x.Id).NotEmpty().WithMessage(localizer["fieldIsRequired", "id"]);
-
-        RuleFor(x => x.TextColor).NotEmpty().WithMessage(localizer["fieldIsRequired", "TextColor"]);
-
-        RuleFor(x => x.TextSize).NotEmpty().WithMessage(localizer["fieldIsRequired", "TextSize"]);
-
-        RuleFor(x => x.UserId).NotEmpty().WithMessage(localizer["fieldIsRequired", "SettingId"]);
-
-        RuleFor(x => x.PrimaryColor).NotEmpty().WithMessage(localizer["fieldIsRequired", "PrimaryColor"]);
-
-        RuleFor(x => x.SecondaryColor).NotEmpty().WithMessage(localizer["fieldIsRequired", "SecondaryColor"]);
+        RuleFor(x => x.Id).NotEmpty().WithMessage("Id is required.");
+        RuleFor(x => x.TextColor).NotEmpty().WithMessage("TextColor is required.");
+        RuleFor(x => x.TextSize).NotEmpty().WithMessage("TextSize is required.");
+        RuleFor(x => x.UserId).NotEmpty().WithMessage("SettingId is required.");
+        RuleFor(x => x.PrimaryColor).NotEmpty().WithMessage("PrimaryColor is required.");
+        RuleFor(x => x.SecondaryColor).NotEmpty().WithMessage("SecondaryColor is required.");
     }
 }

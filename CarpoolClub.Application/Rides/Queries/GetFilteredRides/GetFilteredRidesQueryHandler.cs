@@ -14,7 +14,7 @@
         public async Task<List<RideDto>> Handle(GetFilteredRidesQuery request, CancellationToken cancellationToken)
         {
 
-            var filteredUserOpportunities = await _unitOfWork.Rides.GetAll().AsNoTracking()
+            var filteredUserRides = await _unitOfWork.Rides.GetAll().AsNoTracking()
 
                 .Where(x => x.DepartureTime > DateTime.Now && x.PersonCapacity > 0)
 
@@ -28,7 +28,7 @@
 
                 .ProjectToListAsync<RideDto>(_mapper.ConfigurationProvider);
 
-            return filteredUserOpportunities;
+            return filteredUserRides;
         }
     }
 }

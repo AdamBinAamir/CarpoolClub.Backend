@@ -13,7 +13,6 @@ public static class DependencyInjection
         services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
         services.AddDistributedMemoryCache();
         services.AddLocalization();
-        services.AddSingleton<IStringLocalizerFactory, JsonStringLocalizerFactory>();
         services.AddQuartz(q =>
         {
             q.UseInMemoryStore();

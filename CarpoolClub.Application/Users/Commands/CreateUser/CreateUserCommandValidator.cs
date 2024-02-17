@@ -2,25 +2,25 @@
 public class CreateUserCommandValidator : AbstractValidator<CreateUserCommand>
 {
     IUnitOfWork _unitOfWork;
-    public CreateUserCommandValidator(IUnitOfWork unitOfWork, IStringLocalizer<CreateUserCommand> localizer)
+    public CreateUserCommandValidator(IUnitOfWork unitOfWork)
     {
         _unitOfWork = unitOfWork;
 
-        RuleFor(x => x.Name).NotEmpty().WithMessage(localizer["fieldIsRequired", "Name"])
-            .Must(ValidationHelper.BeLettersAndDigitsOnly).WithMessage(localizer["isNotValid", "Name"]);
+        RuleFor(x => x.Name).NotEmpty().WithMessage("Name is required.")
+            .Must(ValidationHelper.BeLettersAndDigitsOnly).WithMessage("Name is Invalid");
 
-        RuleFor(x => x.UserName).NotEmpty().WithMessage(localizer["fieldIsRequired", "UserName"])
-            .MustAsync(BeUniqueUserName).WithMessage(localizer["alreadyExists", "UserName"]);
+        RuleFor(x => x.UserName).NotEmpty().WithMessage("Username is required.")
+            .MustAsync(BeUniqueUserName).WithMessage("Username already exists");
 
-        RuleFor(x => x.EmailAddress).NotEmpty().WithMessage(localizer["fieldIsRequired", "EmailAddress"])
-            .MustAsync(BeUniqueEmail).WithMessage(localizer["alreadyExists", "EmailAddress"])
-           .Must(ValidationHelper.BeValidEmailAddress).WithMessage(localizer["isNotValid", "EmailAddress"])
-           .MaximumLength(50).WithMessage(localizer["shouldHaveMaxCharacters", "EmailAddress", "50"]);
+        RuleFor(x => x.EmailAddress).NotEmpty().WithMessage("Email Address is required.")
+            .MustAsync(BeUniqueEmail).WithMessage("EmailAddress already exists")
+           .Must(ValidationHelper.BeValidEmailAddress).WithMessage("Email Address is Invalid")
+           .MaximumLength(50).WithMessage("Email Address should have Max 50 Characters");
 
-        RuleFor(x => x.PhoneNumber).NotEmpty().WithMessage(localizer["fieldIsRequired", "PhoneNumber"])
-            .MustAsync(BeUniquePhone).WithMessage(localizer["alreadyExists", "PhoneNumber"])
-            .Must(ValidationHelper.BeValidPhoneNumber).WithMessage(localizer["isNotValid", "PhoneNumber"])
-            .MaximumLength(20).WithMessage(localizer["shouldHaveMaxCharacters", "PhoneNumber", "20"]);
+        RuleFor(x => x.PhoneNumber).NotEmpty().WithMessage("PhoneNumber is required.")
+            .MustAsync(BeUniquePhone).WithMessage("Phone Number already exists")
+            .Must(ValidationHelper.BeValidPhoneNumber).WithMessage("Phone Number is Invalid")
+            .MaximumLength(20).WithMessage("PhoneNumber should have Max 20 Characters");
     }
 
     private async Task<bool> BeUniqueUserName(string userName, CancellationToken cancellationToken)
