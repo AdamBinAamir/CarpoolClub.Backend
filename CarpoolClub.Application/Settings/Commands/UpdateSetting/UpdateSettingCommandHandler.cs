@@ -3,13 +3,11 @@ public class UpdateSettingCommandHandler : IRequestHandler<UpdateSettingCommand,
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
-    private readonly IStringLocalizer<UpdateSettingCommand> _stringLocalizer;
 
-    public UpdateSettingCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, IStringLocalizer<UpdateSettingCommand> stringLocalizer)
+    public UpdateSettingCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
-        _stringLocalizer = stringLocalizer;
     }
     public async Task<SettingDto> Handle(UpdateSettingCommand request, CancellationToken cancellationToken)
     {
@@ -17,7 +15,7 @@ public class UpdateSettingCommandHandler : IRequestHandler<UpdateSettingCommand,
             .SingleOrDefaultAsync(setting => setting.Id == request.Id);
 
         if (setting == null)
-            throw new NotFoundException(_stringLocalizer["entityNotFound", "Setting", request.Id.ToString()]);
+            throw new NotFoundException($"Setting entity Not Found {request.Id}");
 
         var updatedSetting = _mapper.Map(request, setting);
 

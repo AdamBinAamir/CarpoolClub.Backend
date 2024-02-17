@@ -3,15 +3,11 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, UserD
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
-    private readonly ICurrentUserService _currentUserService;
-    private readonly IStringLocalizer<CreateUserCommandHandler> _stringLocalizer;
 
-    public CreateUserCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, ICurrentUserService currentUserService, IStringLocalizer<CreateUserCommandHandler> stringLocalizer)
+    public CreateUserCommandHandler(IUnitOfWork unitOfWork, IMapper mapper)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
-        _currentUserService = currentUserService;
-        _stringLocalizer = stringLocalizer;
     }
     public async Task<UserDto> Handle(CreateUserCommand request, CancellationToken cancellationToken)
     {

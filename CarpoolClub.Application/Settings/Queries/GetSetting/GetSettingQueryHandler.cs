@@ -3,12 +3,10 @@ public class GetSettingQueryHandler : IRequestHandler<GetSettingQuery, SettingDt
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
-    private readonly IStringLocalizer<GetSettingQuery> _stringLocalizer;
-    public GetSettingQueryHandler(IUnitOfWork unitOfWork, IMapper mapper, IStringLocalizer<GetSettingQuery> stringLocalizer)
+    public GetSettingQueryHandler(IUnitOfWork unitOfWork, IMapper mapper)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
-        _stringLocalizer = stringLocalizer;
     }
 
     public async Task<SettingDto> Handle(GetSettingQuery request, CancellationToken cancellationToken)
@@ -18,7 +16,7 @@ public class GetSettingQueryHandler : IRequestHandler<GetSettingQuery, SettingDt
             .SingleOrDefaultAsync(setting => setting.Id == request.Id);
 
         if (setting == null)
-            throw new NotFoundException(_stringLocalizer["entityNotFound", "setting", request.Id.ToString()]);
+            throw new NotFoundException($"Setting entity Not Found {request.Id}");
 
         return setting;
     }
