@@ -31,10 +31,4 @@ public class SettingController : ControllerBase
         var setting = await _mediator.Send(query);
         return Ok(setting);
     }
-    //[HttpGet("get-all")]
-    //public async Task<ActionResult<List<SettingDto>>> GetAll()
-    //{
-    //    var rides = await _mediator.Send(new GetAllSettingsQuery());
-    //    return Ok(rides);
-    //}
 }
