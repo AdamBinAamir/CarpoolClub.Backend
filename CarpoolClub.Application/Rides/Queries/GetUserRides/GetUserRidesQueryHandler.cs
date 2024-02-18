@@ -1,6 +1,6 @@
 ﻿namespace CarpoolClub.Application.Rides.Queries.GetUserRides
 {
-    public class GetUserRidesQueryHandler : IRequestHandler<GetUserRidesQuery, List<RideDto>>
+    public class GetUserRidesQueryHandler : IRequestHandler<GetUserRidesQuery, List<UserRideDto>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -11,7 +11,7 @@
             _mapper = mapper;
         }
 
-        public async Task<List<RideDto>> Handle(GetUserRidesQuery request, CancellationToken cancellationToken)
+        public async Task<List<UserRideDto>> Handle(GetUserRidesQuery request, CancellationToken cancellationToken)
         {
             var userRides = await _unitOfWork.BookedRides.GetAll().AsNoTracking()
                 .Where(x => x.UserId == request.userId)
@@ -20,9 +20,8 @@
             var rideIds = userRides.Select(ride => ride.RideId).ToList();
 
             var rides = await _unitOfWork.Rides.GetAll().AsNoTracking()
-                .Where(x => x.DepartureTime > DateTime.Now && x.PersonCapacity > 0)
                 .Where(x => rideIds.Contains(x.Id))
-                .ProjectToListAsync<RideDto>(_mapper.ConfigurationProvider);
+                .ProjectToListAsync<UserRideDto>(_mapper.ConfigurationProvider);
 
             return rides;
         }

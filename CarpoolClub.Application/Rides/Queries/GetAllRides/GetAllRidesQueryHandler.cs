@@ -11,7 +11,7 @@ public class GetAllRidesQueryHandler : IRequestHandler<GetAllRidesQuery, List<Ri
 
     public async Task<List<RideDto>> Handle(GetAllRidesQuery request, CancellationToken cancellationToken)
     {
-        return await _unitOfWork.Rides.GetAll().Where(x => x.DepartureTime > DateTime.UtcNow)
+        return await _unitOfWork.Rides.GetAll()
             .ProjectToListAsync<RideDto>(_mapper.ConfigurationProvider);
     }
 }

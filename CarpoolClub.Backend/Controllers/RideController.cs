@@ -47,7 +47,7 @@ public class RideController : ControllerBase
     }
 
     [HttpPost("get-user-rides")]
-    public async Task<ActionResult<List<RideDto>>> GetUserRides(GetUserRidesQuery query)
+    public async Task<ActionResult<List<UserRideDto>>> GetUserRides(GetUserRidesQuery query)
     {
         var rides = await _mediator.Send(query);
         return Ok(rides);
