@@ -1,6 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-
-namespace CarpoolClub.Persistence.Configurations;
+﻿namespace CarpoolClub.Persistence.Configurations;
 public class AuditableEntityConfiguration<TEntity> : IEntityTypeConfiguration<TEntity>
     where TEntity : AuditableEntity
 {

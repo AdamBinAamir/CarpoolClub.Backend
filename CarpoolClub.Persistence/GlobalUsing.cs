@@ -17,3 +17,4 @@ global using Newtonsoft.Json;
 global using Microsoft.AspNetCore.Hosting;
 global using System.Text.Json.Serialization;
 global using MediatR;
+global using Microsoft.EntityFrameworkCore.Storage.ValueConversion;

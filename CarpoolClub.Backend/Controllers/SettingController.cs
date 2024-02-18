@@ -1,9 +1,4 @@
-﻿using CarpoolClub.Application.Settings;
-using CarpoolClub.Application.Settings.Commands.CreateSetting;
-using CarpoolClub.Application.Settings.Commands.UpdateSetting;
-using CarpoolClub.Application.Settings.Queries.GetSetting;
-
-namespace CarpoolClub.API.Controllers;
+﻿namespace CarpoolClub.API.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]

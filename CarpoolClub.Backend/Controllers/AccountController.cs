@@ -1,6 +1,3 @@
-using CarpoolClub.API.Constants;
-using CarpoolClub.Application.Users.Commands.CreateUser;
-
 namespace CarpoolClub.API.Controllers;
 
 [ApiController]

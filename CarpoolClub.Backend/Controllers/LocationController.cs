@@ -1,8 +1,4 @@
-﻿
-using CarpoolClub.Application.Locations;
-using CarpoolClub.Application.Locations.Queries.GetAllLocations;
-
-namespace CarpoolClub.API.Controllers;
+﻿namespace CarpoolClub.API.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]

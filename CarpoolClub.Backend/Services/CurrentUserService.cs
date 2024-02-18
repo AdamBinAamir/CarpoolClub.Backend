@@ -1,6 +1,4 @@
-﻿using CarpoolClub.API.Constants;
-
-namespace CarpoolClub.API.Services;
+﻿namespace CarpoolClub.API.Services;
 
 public class CurrentUserService : ICurrentUserService
 {

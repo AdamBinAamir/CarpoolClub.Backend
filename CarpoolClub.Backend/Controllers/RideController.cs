@@ -1,11 +1,4 @@
-﻿using CarpoolClub.Application.Rides;
-using CarpoolClub.Application.Rides.Commands.BookRide;
-using CarpoolClub.Application.Rides.Commands.CreateRide;
-using CarpoolClub.Application.Rides.Queries.GetAllRides;
-using CarpoolClub.Application.Rides.Queries.GetFilteredRides;
-using CarpoolClub.Application.Rides.Queries.GetUserRides;
-
-namespace CarpoolClub.API.Controllers;
+﻿namespace CarpoolClub.API.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]

@@ -17,4 +17,17 @@ global using CarpoolClub.Persistence.Data;
 global using CarpoolClub.Application.Users;
 global using System.Text.Json;
 global using Microsoft.AspNetCore.Authorization;
-
+global using CarpoolClub.API.Constants;
+global using CarpoolClub.Application.Users.Commands.CreateUser;
+global using CarpoolClub.Application.Locations;
+global using CarpoolClub.Application.Locations.Queries.GetAllLocations;
+global using CarpoolClub.Application.Rides;
+global using CarpoolClub.Application.Rides.Commands.BookRide;
+global using CarpoolClub.Application.Rides.Commands.CreateRide;
+global using CarpoolClub.Application.Rides.Queries.GetAllRides;
+global using CarpoolClub.Application.Rides.Queries.GetFilteredRides;
+global using CarpoolClub.Application.Rides.Queries.GetUserRides;
+global using CarpoolClub.Application.Settings;
+global using CarpoolClub.Application.Settings.Commands.CreateSetting;
+global using CarpoolClub.Application.Settings.Commands.UpdateSetting;
+global using CarpoolClub.Application.Settings.Queries.GetSetting;
