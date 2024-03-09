@@ -1,25 +1,41 @@
-﻿namespace CarpoolClub.Application.Users.Queries;
-public class GetUserByLoginQueryHandler : IRequestHandler<GetUserByLoginQuery, UserDto>
+﻿// Namespace declaration for the user-related queries in the application
+namespace CarpoolClub.Application.Users.Queries
 {
-    private readonly IUnitOfWork _unitOfWork;
-    private readonly IMapper _mapper;
-    public GetUserByLoginQueryHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    // Handler class for processing the GetUserByLoginQuery, implementing IRequestHandler interface
+    public class GetUserByLoginQueryHandler : IRequestHandler<GetUserByLoginQuery, UserDto>
     {
-        _mapper = mapper;
-        _unitOfWork = unitOfWork;
-    }
-    public async Task<UserDto> Handle(GetUserByLoginQuery request, CancellationToken cancellationToken)
-    {
-        var user = await _unitOfWork.Users.GetAll().AsNoTracking().Include(x => x.Setting)
-            .Where(x => x.EmailAddress == request.EmailAddress && x.Password == request.Password)
-            .SingleOrDefaultAsync();
+        // Private fields to store dependencies - Unit of Work and AutoMapper
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
 
-        if (user is not null)
+        // Constructor to initialize the handler with required dependencies
+        public GetUserByLoginQueryHandler(IUnitOfWork unitOfWork, IMapper mapper)
         {
-            var loggedInUser = _mapper.Map<UserDto>(user);
-            return loggedInUser;
+            _unitOfWork = unitOfWork;
+            _mapper = mapper;
         }
-        return null;
-        //throw new UnAuthorizedException("Invalid Email or Password.");
+
+        // Implementation of the Handle method to process the GetUserByLoginQuery
+        public async Task<UserDto> Handle(GetUserByLoginQuery request, CancellationToken cancellationToken)
+        {
+            // Retrieving a user by login credentials (email and password) using Unit of Work
+            var user = await _unitOfWork.Users.GetAll().AsNoTracking().Include(x => x.Setting)
+                .Where(x => x.EmailAddress == request.EmailAddress && x.Password == request.Password)
+                .SingleOrDefaultAsync();
+
+            // Checking if a valid user is found
+            if (user is not null)
+            {
+                // Mapping the user data to UserDto for response
+                var loggedInUser = _mapper.Map<UserDto>(user);
+                return loggedInUser;
+            }
+
+            // Returning null if user is not found
+            return null;
+
+            // Throwing an exception for unauthorized access if credentials are invalid
+            throw new UnAuthorizedException("Invalid Email or Password.");
+        }
     }
 }
