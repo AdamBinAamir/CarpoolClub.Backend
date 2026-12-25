@@ -1,3 +1,4 @@
+using CarpoolClub.Application.Rides.Commands.CancelBooking;
 ﻿namespace CarpoolClub.API.Controllers;
 
 [Route("api/[controller]")]
@@ -20,6 +21,13 @@ public class RideController : ControllerBase
 
     [HttpPost("book")]
     public async Task<ActionResult<RideDto>> Book(BookRideCommand command)
+    {
+        var ride = await _mediator.Send(command);
+        return Ok(ride);
+    }
+
+    [HttpPost("cancel-booking")]
+    public async Task<ActionResult<RideDto>> CancelBooking(CancelBookingCommand command)
     {
         var ride = await _mediator.Send(command);
         return Ok(ride);

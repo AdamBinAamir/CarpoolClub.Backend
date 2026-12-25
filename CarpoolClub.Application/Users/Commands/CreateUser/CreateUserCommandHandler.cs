@@ -1,3 +1,4 @@
+using CarpoolClub.Application.Common.Security;
 ﻿namespace CarpoolClub.Application.Users.Commands.CreateUser;
 public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, UserDto>
 {
@@ -12,6 +13,7 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, UserD
     public async Task<UserDto> Handle(CreateUserCommand request, CancellationToken cancellationToken)
     {
         var user = _mapper.Map<User>(request);
+        user.Password = PasswordHelper.Hash(request.Password);
 
         await _unitOfWork.Users.CreateAsync(user);
 

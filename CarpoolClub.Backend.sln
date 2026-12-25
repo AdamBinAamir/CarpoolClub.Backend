@@ -17,6 +17,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CarpoolClub.Domain", "Carpo
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CarpoolClub.Persistence", "CarpoolClub.Persistence\CarpoolClub.Persistence.csproj", "{B15C1CDB-874B-4D0E-916A-839FB1BA7D6F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CarpoolClub.Tests", "CarpoolClub.Tests\CarpoolClub.Tests.csproj", "{341321D9-55C7-47F3-ABAB-336CC8735CB1}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +41,10 @@ Global
 		{B15C1CDB-874B-4D0E-916A-839FB1BA7D6F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B15C1CDB-874B-4D0E-916A-839FB1BA7D6F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B15C1CDB-874B-4D0E-916A-839FB1BA7D6F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{341321D9-55C7-47F3-ABAB-336CC8735CB1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{341321D9-55C7-47F3-ABAB-336CC8735CB1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{341321D9-55C7-47F3-ABAB-336CC8735CB1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{341321D9-55C7-47F3-ABAB-336CC8735CB1}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

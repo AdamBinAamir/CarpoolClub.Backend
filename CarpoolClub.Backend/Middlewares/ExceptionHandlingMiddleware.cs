@@ -31,6 +31,9 @@ public class ExceptionHandlingMiddleware
                 case UnAuthorizedException unAuthorizedException:
                     await HandleUnAthorizedException(context, unAuthorizedException, currentUserService);
                     break;
+                case ConflictException conflictException:
+                    await HandleConflictException(context, conflictException, currentUserService);
+                    break;
                 case Exception internalServerException:
                     await HandleInternalServerException(context, internalServerException, currentUserService);
                     break;
@@ -59,10 +62,18 @@ public class ExceptionHandlingMiddleware
         await httpContext.Response.WriteAsJsonAsync(new ApiError(exception.Message));
     }
 
+    private async Task HandleConflictException(HttpContext httpContext, ConflictException exception, ICurrentUserService currentUserService)
+    {
+        _logger.LogWarning("UserId: {@UserId}, ConflictException: {@Exception}", currentUserService.Id, exception.Message);
+        httpContext.Response.StatusCode = StatusCodes.Status409Conflict;
+        await httpContext.Response.WriteAsJsonAsync(new ApiError(exception.Message));
+    }
+
     private async Task HandleInternalServerException(HttpContext httpContext, Exception exception, ICurrentUserService currentUserService)
     {
-        _logger.LogError("UserId: {@UserId}, InternalServerException: {@Exception}", currentUserService.Id, JsonSerializer.Serialize(exception.Message));
+        // Log the full exception server-side, but never return internal messages to the client.
+        _logger.LogError(exception, "UserId: {@UserId}, InternalServerException", currentUserService.Id);
         httpContext.Response.StatusCode = StatusCodes.Status500InternalServerError;
-        await httpContext.Response.WriteAsJsonAsync(new ApiError(exception.Message));
+        await httpContext.Response.WriteAsJsonAsync(new ApiError("An unexpected error occurred. Please try again later."));
     }
 }
